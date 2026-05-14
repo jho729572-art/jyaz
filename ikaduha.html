@@ -1,0 +1,267 @@
+<!DOCTYPE html> <!-- Declares the document as HTML5 -->
+<html lang="en"> <!-- Sets the language to English -->
+<head>
+<meta charset="UTF-8" /> <!-- Specifies character encoding -->
+<title>JYAZIRA BHIE T. ESPAÑA | Personal Website</title> <!-- Page title shown in browser tab -->
+
+<link rel="icon" href="path/to/favicon.png" type="image/png">
+
+<!-- Font Awesome CDN for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+/* Reset margin and padding, set box-sizing for all elements */
+* {margin:0;padding:0;box-sizing:border-box}
+
+/* Enable smooth scrolling for anchor navigation */
+html {scroll-behavior:smooth}
+
+/* Style the body element */
+body {
+  font-family:"Segoe UI",Arial,sans-serif; /* Set font family */
+  margin:0; /* Remove default margin */
+  height:100vh; /* Full viewport height */
+  overflow:hidden; /* Hide overflow to prevent scrollbars (video background) */
+  position:relative; /* Establish a positioning context */
+}
+
+/* Style for the video background container */
+#video-background {
+  position: fixed; /* Fix position relative to viewport */
+  top:0; left:0; /* Position at top-left corner */
+  width:100%; height:100%; /* Cover entire viewport */
+  overflow:hidden; /* Hide overflowing content */
+  z-index:-1; /* Send behind other content */
+}
+
+/* Style for the video element inside the background container */
+#video-background video {
+  width:100%; /* Fill container width */
+  height:100%; /* Fill container height */
+  object-fit:cover; /* Maintain aspect ratio, crop if needed */
+}
+
+/* Style for main content overlay */
+.content {
+  position: relative; /* Position relative to parent container */
+  height: 100%; /* Fill available height */
+  display: flex; /* Use flexbox for centering */
+  flex-direction: column; /* Arrange items vertically */
+  justify-content: center; /* Center vertically */
+  align-items: center; /* Center horizontally */
+  color:#fff; /* Text color white for readability */
+  text-align:center; /* Center-align text */
+  background:rgba(0,0,0,0.3); /* Optional semi-transparent overlay for contrast */
+  padding:20px; /* Padding around content */
+}
+
+/* Style for main heading (your name) */
+h1 {
+  font-size:54px; /* Large font size */
+  margin-bottom:20px; /* Space below heading */
+}
+
+/* Style for section headings */
+h2 {
+  font-size:24px; /* Slightly smaller */
+  margin-top:30px; /* Space above */
+  margin-bottom:10px; /* Space below */
+}
+
+/* Style for navigation bar */
+nav {
+  position: sticky; /* Stick to top when scrolling */
+  top:0; /* Top position */
+  background:rgba(63, 53, 168, 0.59); /* Semi-transparent background */
+  backdrop-filter:blur(14px); /* Blur effect behind navbar */
+  padding:16px; /* Padding inside navbar */
+  text-align:center; /* Center text */
+  z-index:10; /* Layer above other content */
+  font-weight:600; /* Bold text */
+}
+
+/* Style for navigation list */
+nav ul {
+  list-style:none; 
+  display:flex; 
+  justify-content:center;
+  margin:0;
+  padding:0;
+}
+
+/* Style for navigation items */
+.nav-item {
+  margin:0 14px;
+}
+
+/* Style for navigation links */
+nav a {
+  text-decoration:none; /* Remove underline */
+  color:#dddee2; /* Light color */
+  padding:8px 12px;
+  display:inline-block;
+  transition:color 0.3s, background-color 0.3s;
+}
+
+/* Hover effect for links */
+nav a:hover {color:#5b6976}
+
+/* Style for active nav item */
+.nav-item.active a {
+  background-color: #5b6976;
+  color: #fff;
+  border-radius: 4px;
+}
+
+/* Style for sections */
+section {
+  margin:20px 0; /* Vertical spacing between sections */
+  padding:20px; /* Inner padding */
+  background:rgba(174, 157, 238, 0.65); /* Semi-transparent dark background */
+  border-radius:15px; /* Rounded corners */
+  max-width:900px; /* Limit maximum width */
+  margin-left:auto; /* Center horizontally */
+  margin-right:auto; /* Center horizontally */
+}
+
+/* Style for gallery container with pictures */
+.picture-gallery {
+  display: flex; /* Use flexbox for layout */
+  flex-wrap: wrap; /* Wrap to next line if needed */
+  gap:10px; /* Space between pictures */
+  justify-content: center; /* Center items horizontally */
+}
+
+/* Style for individual picture frames */
+.picture-frame {
+  width: 150px; /* Fixed width */
+  height: 150px; /* Fixed height */
+  border: 3px solid #5b6976; /* Border color and thickness */
+  border-radius: 10px; /* Rounded edges */
+  overflow: hidden; /* Hide overflowing images */
+}
+
+/* Style for images inside frames */
+.picture-frame img {
+  width:100%; /* Fill frame width */
+  height:100%; /* Fill frame height */
+  object-fit:cover; /* Cover entire frame, cropping as needed */
+}
+
+/* Style for footer area */
+footer {
+  padding:15px; /* Padding inside footer */
+  text-align:center; /* Center the text */
+  border-top:2px solid #635ae2; /* Top border line */
+  margin-top:30px; /* Space above footer */
+  font-size:14px; /* Font size */
+  color:#5d5c66; /* Text color */
+}
+
+/* Style for social icons */
+.social-icons a {
+  margin: 0 10px;
+  font-size: 24px;
+  color: #fff; /* icon color */
+  transition: color 0.3s;
+}
+.social-icons a:hover {
+  color: #ffd700; /* hover color */
+}
+</style>
+</head>
+<body>
+<!-- Background video container -->
+<div id="video-background">
+  <video autoplay muted loop>
+    <source src="Download (5).mp4" type="video/mp4" />
+  </video>
+</div>
+
+<!-- Navigation menu -->
+<nav>
+  <ul>
+    <li class="nav-item active"><a href="#home">Home</a></li>
+    <li class="nav-item"><a href="#about">About</a></li>
+    <li class="nav-item"><a href="#hobbies">Hobbies</a></li>
+    <li class="nav-item"><a href="#goals">Goals</a></li>
+    <li class="nav-item"><a href="#contacts">Contacts</a></li>
+  </ul>
+</nav>
+
+<!-- Main Welcome Content -->
+<div class="content" id="home">
+  <h1>JYAZIRA BHIE T. ESPAÑA</h1> <!-- Your display name -->
+  <p>Welcome to my page!<p>
+ <a href="https://www.facebook.com/jyazira.espanat">Visit my Facebook page.</a>!</p> <!-- Hyperlink added here -->
+</div>
+
+<!-- About Section with 5 pictures -->
+<section id="about">
+  <h2>About Me</h2>
+   <p>Hi, I'm Jyazira! 19 years of existence in this world. Residing at Pulangbato, Valencia Negros Oriental. I am currently pursuing a course in Computer Technology at NORSU. A student with a keen interest in learning about technology and how things work behind the scenes. While coding isn't my biggest passion, I enjoy exploring different aspects of technology and gaining new skills that can help me in the future. I'm always eager to learn more and improve my knowledge in this exciting field.</p>
+  
+   <div class="picture-gallery">
+    <div class="picture-frame"><img src="mee.jpg" alt="About Image 1" /></div>
+    <div class="picture-frame"><img src="me.jpg" alt="About Image 2" /></div>
+    <div class="picture-frame"><img src="image (2).jpg" alt="About Image 3" /></div>
+    <div class="picture-frame"><img src="image (7).jpg" alt="About Image 4" /></div>
+    <div class="picture-frame"><img src="ako.jpg" alt="About Image 5" /></div>
+  </div>
+</section>
+
+<!-- Hobbies Section with 5 pictures -->
+<section id="hobbies">
+  <h2>My Hobbies</h2>
+  <div class="picture-gallery">
+    <div class="hobby-item">
+      <div class="picture-frame"><img src="hobby1.jpg" alt="Hobby 1" /></div>
+      <p class="hobby-name">Watching movies</p>
+    </div>
+    <div class="hobby-item">
+      <div class="picture-frame"><img src="hobby2.jpg" alt="Hobby 2" /></div>
+      <p class="hobby-name">Taking random pictures</p>
+    </div>
+    <div class="hobby-item">
+      <div class="picture-frame"><img src="hobby3.jpg" alt="Hobby 3" /></div>
+      <p class="hobby-name">Playing badminton</p>
+    </div>
+    <div class="hobby-item">
+      <div class="picture-frame"><img src="hobby4.jpg" alt="Hobby 4" /></div>
+      <p class="hobby-name">Reading novels</p>
+    </div>
+    <div class="hobby-item">
+      <div class="picture-frame"><img src="hobby5.jpg" alt="Hobby 5" /></div>
+      <p class="hobby-name">Listening to</p>
+    </div>
+  </div>
+</section>
+
+<!-- Goals Section -->
+<section id="goals">
+  <h2>My Goals</h2>
+  <p>My goal is to become a skillful computer technician and proficient in troubleshooting, repairing hardware and software, and providing excellent technical support. I also aim to continuously improve my programming skills, earn relevant certifications, and contribute to impactful tech projects.</p>
+</section>
+
+<!-- Contacts Section with icons -->
+<footer>
+  <section id="contacts">
+  <h2>Contact Me</h2>
+  <!-- Facebook icon link -->
+  <div class="social-icons">
+    <a href="https://www.facebook.com/jyazira.bhie" target="_blank" aria-label="Facebook">
+      <i class="fab fa-facebook"></i>
+    </a>
+    <!-- Email icon link -->
+    <a href="mailto:ejyazira@gmail.com" aria-label="Email">
+      <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+  <p>&copy; 2026 Jyazira Bhie T. España</p>
+</footer>
+</section>
+
+</div>
+</body>
+</html>
+
+
