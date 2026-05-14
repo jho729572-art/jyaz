@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>JYAZIRA BHIE T. ESPAÑA | Personal Website</title>
+
+<link rel="icon" href="favicon.jpg" type="image/png">
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Times New Romans", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Video background styles */
+#video-background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+#video-background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Main content overlay */
+.content {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  padding: 20px;
+  background: rgba(10, 10, 10, 0.3);
+  width: 100%;
+}
+
+/* Headings styles */
+h1 {
+  font-size: 60px;
+  margin-bottom: 10px;
+  text-align: center; /* centered */
+}
+h2 {
+  font-size: 35px; 
+  margin-top: 10px;
+  margin-bottom: 10px;
+  text-align: center; /* centered */
+}
+p {
+  font-size: 30px;
+  max-width: 800px;
+  text-align: center;
+  margin: 10px auto;
+}
+
+/* Center the Facebook visit paragraph in home section */
+#home p {
+  text-align: center;
+}
+
+/* Additional container to center link and paragraph in home */
+#home .centered-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+  /* Center the container itself horizontally within the parent */
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Navigation styles */
+nav {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  backdrop-filter: blur(14px);
+  padding: 16px;
+  z-index: 10;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+}
+.nav-item {
+  margin: 0 14px;
+}
+nav a {
+  text-decoration: none;
+  padding: 8px 12px;
+  transition: color 0.3s, background-color 0.3s;
+}
+nav a:hover {
+  color: #f7f9fc;
+}
+.nav-item.active a {
+  background-color: #aa94e2;
+  color: #fff;
+  border-radius: 4px;
+}
+
+/* Sections style with wider layout */
+section {
+  display: none;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(177, 160, 238, 0.65);
+  border-radius: 15px;
+  width: 90%;
+  max-width: 1200px;
+}
+section.active {
+  display: block;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Container for images in About, Hobbies, and Movies sections */
+#about-images, #hobbies-images, .movies-layout {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  overflow: auto; /* allow scrolling if needed */
+  width: 100%;
+  padding: 10px;
+  margin: 0 auto;
+}
+
+
+/* Make images inside container responsive and fit well */
+.picture-frame {
+  flex-shrink: 0;
+  width: 250px; /* fixed width for consistency */
+  height: 200px; /* fixed height */
+  border: 3px solid #2c2b2c;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.picture-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* cover to fill frame without distortion */
+}
+
+/* For profile image in Home section */
+#home .profile-item {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+#home .picture-frame {
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+}
+#home .picture-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Movies layout styles */
+.movies-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+  padding-bottom: 10px;
+}
+.movie-item {
+  flex: 0 0 auto;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.movies-frame {
+  width: 250px;
+  height: 300px;
+  overflow: hidden;
+}
+.movies-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.movie-item a {
+  margin-top: 8px;
+  font-size: 16px;
+  text-decoration: none;
+  color: #fff;
+}
+.movie-item a:hover {
+  color: #ffd700;
+}
+
+/* Footer styles */
+footer {
+  padding: 20px;
+  text-align: center;
+  border-top: 2px solid #020202;
+  background-color: rgba(10, 10, 10, 0.5);
+  color: #f2f2f3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.footer-details {
+  margin-top: 10px;
+}
+.footer-details p {
+  margin: 5px 0;
+}
+.social-icons a {
+  margin: 0 10px;
+  font-size: 24px;
+  color: #fff;
+  transition: color 0.3s;
+}
+.social-icons a:hover {
+  color: #ffd700;
+}
+
+/* Responsive adjustments for smaller screens */
+@media(max-width: 768px){
+  section {
+    width: 95%;
+  }
+  #about-images, #hobbies-images, .movies-layout {
+    overflow-x: auto;
+  }
+  .picture-frame {
+    width: 180px;
+    height: 120px;
+  }
+  #home .picture-frame {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+/* Additional styles for centering h1 and h2 */
+h1, h2 {
+  text-align: center;
+}
+
+/* Make contact icons bigger and center them */
+#contacts .social-icons {
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: center;     /* optional vertical alignment */
+  margin-top: 20px;
+}
+
+#contacts .social-icons a {
+  font-size: 36px; /* bigger icons */
+  margin: 0 15px;
+}
+</style>
+</head>
+<body>
+  
+<!-- Video background -->
+<div id="video-background">
+  <video autoplay muted loop>
+    <source src="background.mp4" type="video/mp4" />
+  </video>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <ul>
+    <li class="nav-item active"><a href="#home" data-section="home">Home</a></li>
+    <li class="nav-item"><a href="#about" data-section="about">About</a></li>
+    <li class="nav-item"><a href="#hobbies" data-section="hobbies">Hobbies</a></li>
+    <li class="nav-item"><a href="#goals" data-section="goals">Goals</a></li>
+    <li class="nav-item"><a href="#movies" data-section="movies">Movies</a></li>
+  </ul>
+</nav>
+
+<!-- Main Content -->
+<div class="content">
+  <!-- HOME -->
+  <section id="home" class="active">
+    <h1>JYAZIRA BHIE T. ESPAÑA</h1>
+    <div class="centered-text">
+      <p>Welcome to my page!</p>
+      <a href="https://www.facebook.com/jyazira.bhie" target="_blank">Visit my Facebook page.</a>
+    </div>
+    <div class="profile-item">
+      <div class="picture-frame"><img src="image (6).jpg" alt="Profile" /></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header-container">
+      <h2>About Me</h2>
+      <p>Hi, Im Jyazira! 19 years of existence in this world. Residing at Pulangbato, Valencia Negros Oriental. I am currently pursuing a course in Computer Technology at NORSU. A student with a keen interest in learning about technology and how things work behind the scenes. While coding isn't my biggest passion, I enjoy exploring different aspects of technology and gaining new skills that can help me in the future. I'm always eager to learn more and improve my knowledge in this exciting field.</p>
+    </div>
+    <!-- Larger images in about -->
+    <div id="about-images" style="width:100%; max-width:1200px; margin:0 auto; display:flex; overflow-x:auto;">
+      <div class="picture-frame"><img src="mee.jpg" alt="About Image 1" /></div>
+      <div class="picture-frame"><img src="me.jpg" alt="About Image 2" /></div>
+      <div class="picture-frame"><img src="image (2).jpg" alt="About Image 3" /></div>
+      <div class="picture-frame"><img src="image (7).jpg" alt="About Image 4" /></div>
+      <div class="picture-frame"><img src="ako.jpg" alt="About Image 5" /></div>
+    </div>
+  </section>
+
+  <!-- HOBBIES -->
+  <section id="hobbies">
+    <div class="section-header-container">
+      <h2>Hobbies</h2>
+      <p>Some of my hobbies include:</p>
+    </div>
+    <!-- Larger images in hobbies -->
+    <div id="hobbies-images" style="width:100%; max-width:1200px; margin:0 auto; display:flex; overflow-x:auto;">
+      <div class="picture-frame"><img src="hobby1.jpg" alt="Hobby 1" /></div>
+      <div class="picture-frame"><img src="hobby2.jpg" alt="Hobby 2" /></div>
+      <div class="picture-frame"><img src="hobby3.jpg" alt="Hobby 3" /></div>
+      <div class="picture-frame"><img src="hobby4.jpg" alt="Hobby 4" /></div>
+      <div class="picture-frame"><img src="hobby5.jpg" alt="Hobby 5" /></div>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section id="goals">
+    <div class="section-header-container">
+      <h2>My Goals</h2>
+      <p>My goal is to become a skillful computer technician and proficient in troubleshooting, repairing hardware and software, and providing excellent technical support. I also aim to continuously improve my programming skills, earn relevant certifications, and contribute to impactful tech projects.</p>
+    </div>
+  </section>
+
+  <!-- MOVIES -->
+  <section id="movies">
+    <div class="section-header-container">
+      <h2>Movies</h2>
+      <p>This are my favorite movies.</p>
+    </div>
+    <!-- Larger images in movies and aligned in a row -->
+    <div class="movies-layout" style="width:100%; max-width:1300px; margin:0 auto; overflow-x:auto;">
+      <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie01.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/saving-private-ryan-3662/">SAVING PRIVATE RYAN</a>
+      </div>
+      <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie2.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/american-sniper-1638/">AMERICAN SNIPER</a>
+      </div>
+      <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie3.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/green-bones-1630859272/">GREEN BONES</a>
+      </div>
+      <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie4.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/the-covenant-1630855097/">THE COVENANT</a>
+      </div>
+      <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie5.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/12-strong-23395/">12 STRONG</a>
+      </div>
+        <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie7.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/the-forge-1630857752/">THE FORGE</a>
+      </div>
+       <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie8.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe-6648/">NARNIA 1</a>
+      </div>
+       <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie9.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/rio-2057/">NARNIA 2</a>
+      </div>
+       <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie10.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/zootopia-10042/">ZOOTOPIA</a>
+      </div>
+       <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie11.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/redeeming-love-1630852816/">REDEEMING LOVE</a>
+      </div>
+       <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie12.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/how-to-train-your-dragon-1750/">HOW TO TRAIN YOUR DRAGON</a>
+      </div>
+       <div class="movie-item">
+        <div class="picture-frame movies-frame"><img src="movie13.jpg" alt="Movie" /></div>
+        <a href="https://cinego.co/movie/the-karate-kid-1934/">THE KARATE KID</a>
+      </div>
+ </div>
+  </section>
+
+
+
+  <!-- Footer -->
+<footer>
+  <p style="font-size: medium;"> 2026 Jyazira Bhie T. España</p>
+  <div class="footer-details">
+    <p style="font-size: medium;">Feel free to connect with me:</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/jyazira.bhie" target="_blank" aria-label="Facebook">
+        <i class="fab fa-facebook"></i>
+      </a>
+      <a href="mailto:ejyazira@gmail.com" aria-label="Email">
+        <i class="fas fa-envelope"></i>
+      </a>
+    </div>
+    <p style="font-size: medium;">Location: Pulangbato, Valencia, Negros Oriental</p>
+    <p style="font-size: medium;"></p>Phone: 09709979572</p>
+  </div>
+</footer>
+
+
+<script>
+  // Navigation script
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const sectionId = this.getAttribute('data-section');
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      this.parentElement.classList.add('active');
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      const targetSection = document.getElementById(sectionId);
+      if(targetSection) targetSection.classList.add('active');
+    });
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('section#home').classList.add('active');
+  });
+</script>
+</body>
+</html>
